@@ -1,3 +1,4 @@
+
 import { Suspense, useEffect, useState } from "react";
 import {
   AnimatePresence,
@@ -30,6 +31,8 @@ import {
 } from "@react-three/drei";
 import "./App.css";
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 type Project = {
   title: string;
   category: string;
@@ -48,7 +51,7 @@ const projects: Project[] = [
       "A full-stack web application designed with a modern frontend and scalable backend architecture.",
     details:
       "Developed using React, Tailwind CSS, Node.js, Express, PostgreSQL and Prisma. Features JWT-based authentication and structured database management.",
-    image: "/vvt.png",
+    image: `${BASE_URL}vvt.png`,
     technologies: [
       "React", "Tailwind CSS", "Node.js", "Express",
       "PostgreSQL", "Prisma", "JWT",
@@ -62,7 +65,7 @@ const projects: Project[] = [
       "An intelligent validation system exploring machine learning and ensemble-based classification.",
     details:
       "Explores deep neural networks and ensemble learning approaches using Python, DNN, XGBoost, LightGBM and Streamlit.",
-    image: "/tt.png",
+    image: `${BASE_URL}tt.png`,
     technologies: [
       "Python", "DNN", "XGBoost", "LightGBM", "Streamlit",
     ],
@@ -75,7 +78,7 @@ const projects: Project[] = [
       "An NLP-based text summarization application powered by transformer architectures.",
     details:
       "Uses BART, Transformers and NLTK to explore natural language processing and automated text summarization.",
-    image: "/vv.webp",
+    image: `${BASE_URL}vv.webp`,
     technologies: [
       "Python", "BART", "Transformers", "NLTK", "NLP",
     ],
@@ -88,7 +91,7 @@ const projects: Project[] = [
       "A web-based shopping application built using core web development technologies.",
     details:
       "A web development project using PHP, MySQL, HTML, CSS and JavaScript.",
-    image: "/ss.png",
+    image: `${BASE_URL}ss.png`,
     technologies: [
       "PHP", "MySQL", "HTML", "CSS", "JavaScript",
     ],
@@ -555,10 +558,7 @@ function App() {
                   <span>Monir<span className="accent-dot">.</span></span>
                 </h1>
 
-                <h2>
-                  Full-Stack Web Developer
-                </h2>
-
+                <h2>Full-Stack Web Developer</h2>
                 <h2>ML Engineer</h2>
 
                 <p className="hero-description">
@@ -576,7 +576,7 @@ function App() {
 
                   <a
                     className="secondary-button"
-                    href="/Resume.pdf"
+                    href={`${BASE_URL}Resume.pdf`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -641,7 +641,10 @@ function App() {
                   </div>
 
                   <div className="profile-image-wrap">
-                    <img src="/profile.jpeg" alt="Zakir Hussain Monir" />
+                    <img
+                      src={`${BASE_URL}profile.jpeg`}
+                      alt="Zakir Hussain Monir"
+                    />
                   </div>
 
                   <div className="profile-card-info">
